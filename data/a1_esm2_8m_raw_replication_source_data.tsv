@@ -1,0 +1,22 @@
+method	dimension	mean_donor_recovery_fraction	ci95_low	ci95_high	cases	clusters	statistical_unit	metric
+random_subspace	1	0.02364416277969024	0.01735492677413616	0.030352792829137283	91	91	global NR30 cluster	donor_class_recovery_fraction
+random_subspace	2	0.025839267283182622	0.017477956748938806	0.03576499988475416	91	91	global NR30 cluster	donor_class_recovery_fraction
+random_subspace	4	0.027154625613959888	0.017454265091758726	0.03892115486105269	91	91	global NR30 cluster	donor_class_recovery_fraction
+random_subspace	8	0.04480206888603811	0.03363158025879146	0.0571913585557778	91	91	global NR30 cluster	donor_class_recovery_fraction
+random_subspace	16	0.05683257626724229	0.0439393221919716	0.07004194313257012	91	91	global NR30 cluster	donor_class_recovery_fraction
+random_subspace	32	0.09882386967764692	0.08013321302406211	0.11748694211046455	91	91	global NR30 cluster	donor_class_recovery_fraction
+random_subspace	64	0.2638551326456267	0.23281337957604117	0.29500145660766264	91	91	global NR30 cluster	donor_class_recovery_fraction
+raw_neuron_axes	1	0.24206880449327972	0.19069044603619117	0.2951824110975699	91	91	global NR30 cluster	donor_class_recovery_fraction
+raw_neuron_axes	2	0.3059768501317828	0.24428594691069763	0.3723146701996286	91	91	global NR30 cluster	donor_class_recovery_fraction
+raw_neuron_axes	4	0.31297919720649603	0.2503771453570956	0.37743954288546344	91	91	global NR30 cluster	donor_class_recovery_fraction
+raw_neuron_axes	8	0.3189815217475505	0.2554315280751457	0.3824705754204261	91	91	global NR30 cluster	donor_class_recovery_fraction
+raw_neuron_axes	16	0.34185308980266915	0.2656389466158508	0.4172683532691312	91	91	global NR30 cluster	donor_class_recovery_fraction
+raw_neuron_axes	32	0.3496387047366723	0.24189426627669824	0.43680120157137065	91	91	global NR30 cluster	donor_class_recovery_fraction
+raw_neuron_axes	64	0.4657163014333102	0.3411281249489795	0.5578776020461506	91	91	global NR30 cluster	donor_class_recovery_fraction
+shared_svd	1	0.3996517890847858	0.3255517928025824	0.4767699821613165	91	91	global NR30 cluster	donor_class_recovery_fraction
+shared_svd	2	0.5589697893447357	0.46639376418896766	0.6549505518050635	91	91	global NR30 cluster	donor_class_recovery_fraction
+shared_svd	4	0.6637474722394918	0.5626107023667907	0.7687588579983824	91	91	global NR30 cluster	donor_class_recovery_fraction
+shared_svd	8	0.807989124800824	0.7155752723195755	0.9068248825030397	91	91	global NR30 cluster	donor_class_recovery_fraction
+shared_svd	16	0.8480740164998949	0.7567255019093164	0.9434881714515833	91	91	global NR30 cluster	donor_class_recovery_fraction
+shared_svd	32	0.8674642774235983	0.7866047119197931	0.9534692758810266	91	91	global NR30 cluster	donor_class_recovery_fraction
+shared_svd	64	0.9278342485242762	0.8601339697552229	1.0073292194810466	91	91	global NR30 cluster	donor_class_recovery_fraction

@@ -1,0 +1,13 @@
+# Minimum non-PyTorch dependencies for the official InterPLM ESM-2 + SAE smoke.
+# PyTorch is deliberately installed separately from the official CUDA wheel index.
+numpy==2.2.6
+pandas==2.2.3
+h5py==3.12.1
+einops==0.8.0
+pyyaml==6.0.2
+tqdm==4.67.1
+# 4.57.0 is yanked on PyPI because of installation issues; 4.57.1 is the
+# smallest non-yanked patch-level compatibility adjustment.
+transformers==4.57.1
+huggingface-hub>=0.34.0,<1.0
+wandb==0.19.1

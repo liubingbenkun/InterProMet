@@ -1,0 +1,21 @@
+panel_id	cohort	feature_budget	execution_rank	cohort_budget	controller	controller_label	input_family	output_family	negative_control	metric	mean	ci_low	ci_high	cases	clusters
+4e	confirmation	16	8	F16	raw_pca_to_raw_svd	Raw PCA → raw SVD	raw_pca	raw_svd	False	bidirectional_coverage	0.8518518518518519	0.7037037037037037	0.9629629629629628	27	27
+4e	confirmation	32	8	F32	raw_pca_to_raw_svd	Raw PCA → raw SVD	raw_pca	raw_svd	False	bidirectional_coverage	0.8518518518518519	0.7037037037037037	0.9629629629629628	27	27
+4e	confirmation	16	8	F16	raw_pca_to_sae_decoder_span	Raw PCA → SAE span	raw_pca	sae_decoder_span	False	bidirectional_coverage	0.8888888888888888	0.7407407407407407	1.0	27	27
+4e	confirmation	32	8	F32	raw_pca_to_sae_decoder_span	Raw PCA → SAE span	raw_pca	sae_decoder_span	False	bidirectional_coverage	0.8888888888888888	0.7777777777777778	1.0	27	27
+4e	confirmation	16	8	F16	selected_sae_to_sae_decoder_span	Selected SAE → SAE span	selected_sae	sae_decoder_span	False	bidirectional_coverage	0.5925925925925926	0.4074074074074074	0.7777777777777778	27	27
+4e	confirmation	32	8	F32	selected_sae_to_sae_decoder_span	Selected SAE → SAE span	selected_sae	sae_decoder_span	False	bidirectional_coverage	0.4814814814814814	0.2962962962962963	0.6666666666666666	27	27
+4e	confirmation	16	8	F16	selected_sae_to_sae_decoder_span_shuffled_target	Shuffled SAE → SAE span	selected_sae	sae_decoder_span	True	bidirectional_coverage	0.2592592592592592	0.1111111111111111	0.4444444444444444	27	27
+4e	confirmation	32	8	F32	selected_sae_to_sae_decoder_span_shuffled_target	Shuffled SAE → SAE span	selected_sae	sae_decoder_span	True	bidirectional_coverage	0.2592592592592592	0.1111111111111111	0.4444444444444444	27	27
+4e	development	16	8	D16	raw_pca_to_raw_svd	Raw PCA → raw SVD	raw_pca	raw_svd	False	bidirectional_coverage	1.0	1.0	1.0	94	94
+4e	development	32	8	D32	raw_pca_to_raw_svd	Raw PCA → raw SVD	raw_pca	raw_svd	False	bidirectional_coverage	1.0	1.0	1.0	94	94
+4e	development	16	8	D16	raw_pca_to_sae_decoder_span	Raw PCA → SAE span	raw_pca	sae_decoder_span	False	bidirectional_coverage	0.946808510638298	0.8936170212765957	0.9893617021276596	94	94
+4e	development	32	8	D32	raw_pca_to_sae_decoder_span	Raw PCA → SAE span	raw_pca	sae_decoder_span	False	bidirectional_coverage	0.9787234042553192	0.946808510638298	1.0	94	94
+4e	development	16	8	D16	selected_sae_to_sae_decoder_span	Selected SAE → SAE span	selected_sae	sae_decoder_span	False	bidirectional_coverage	0.8085106382978723	0.723404255319149	0.8829787234042553	94	94
+4e	development	32	8	D32	selected_sae_to_sae_decoder_span	Selected SAE → SAE span	selected_sae	sae_decoder_span	False	bidirectional_coverage	0.648936170212766	0.5531914893617021	0.7446808510638298	94	94
+4e	development	16	8	D16	selected_sae_to_sae_decoder_span_shuffled_target	Shuffled SAE → SAE span	selected_sae	sae_decoder_span	True	bidirectional_coverage	0.3085106382978723	0.2127659574468085	0.4042553191489361	94	94
+4e	development	32	8	D32	selected_sae_to_sae_decoder_span_shuffled_target	Shuffled SAE → SAE span	selected_sae	sae_decoder_span	True	bidirectional_coverage	0.2872340425531915	0.202127659574468	0.3829787234042553	94	94
+4e	confirmation	16	8	F16	raw_random_sketch_mean_to_raw_svd	Random sketch → raw SVD	raw_random_sketch_mean	raw_svd	False	bidirectional_coverage	0.7666666666666666	0.6407407407407406	0.8777777777777778	27	27
+4e	confirmation	32	8	F32	raw_random_sketch_mean_to_raw_svd	Random sketch → raw SVD	raw_random_sketch_mean	raw_svd	False	bidirectional_coverage	0.8333333333333334	0.7037037037037037	0.9444444444444444	27	27
+4e	development	16	8	D16	raw_random_sketch_mean_to_raw_svd	Random sketch → raw SVD	raw_random_sketch_mean	raw_svd	False	bidirectional_coverage	0.8521276595744681	0.8138297872340425	0.8893617021276595	94	94
+4e	development	32	8	D32	raw_random_sketch_mean_to_raw_svd	Random sketch → raw SVD	raw_random_sketch_mean	raw_svd	False	bidirectional_coverage	0.9361702127659576	0.9084840425531916	0.9606382978723406	94	94

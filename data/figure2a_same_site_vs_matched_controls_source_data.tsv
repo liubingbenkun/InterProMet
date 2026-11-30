@@ -1,0 +1,5 @@
+panel_id	metric	stratum	contrast	corruption	condition	cases	clusters	mean	ci_low	ci_high
+2a	native_log_probability	ALL	control_single_loss	Single partner	Matched non-site control	1876	1876	-2.6758118342329046e-05	-0.0026721842579858	0.0025923204428493
+2a	native_log_probability	ALL	site_single_loss	Single partner	Same-site donor	1876	1876	0.0323257183478438	0.0208344901311872	0.0448472458415335
+2a	native_log_probability	ALL	control_joint_loss	Joint partners	Matched non-site controls	932	932	0.0037832763415776	-0.0008771729666576	0.0085429381996166
+2a	native_log_probability	ALL	site_joint_loss	Joint partners	Same-site donors	932	932	0.1805109462999555	0.1441078062127403	0.2197537691125955

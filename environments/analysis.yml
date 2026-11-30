@@ -1,0 +1,13 @@
+name: interpromet-analysis
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - h5py
+  - scipy
+  - scikit-learn
+  - matplotlib=3.11.1
+  - pillow=12.3.0
