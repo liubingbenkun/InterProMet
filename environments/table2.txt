@@ -1,2 +1,2 @@
-numpy==2.4.6
-pandas==3.0.3
+numpy>=1.26
+pandas>=2.0

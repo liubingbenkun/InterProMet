@@ -1,13 +1,27 @@
 cff-version: 1.2.0
-message: "Please cite the InterProMet manuscript when using this research software."
-title: "InterProMet: Mapping and Auditing Metal-Binding Representations Across Protein Language Model Layers"
+message: "If you use InterProMet in your research, please cite the AAAI 2027 paper."
+title: "InterProMet: How Protein Language Models Represent Long-Range Metal Coordination"
 type: software
 authors:
   - family-names: Liu
     given-names: Bingkun
+    affiliation: "Institute of Biopharmaceutical and Health Engineering, Shenzhen International Graduate School, Tsinghua University"
+    email: "bingkunliu891@gmail.com"
   - family-names: Wang
     given-names: Runming
-version: 1.0.0
-date-released: 2026-12-01
+    affiliation: "Institute of Biopharmaceutical and Health Engineering, Shenzhen International Graduate School, Tsinghua University"
+    email: "Runmingwang@sz.tsinghua.edu.cn"
+version: 2.1.0
+date-released: 2026-12-15
 repository-code: "https://github.com/liubingbenkun/InterProMet"
 license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "InterProMet: How Protein Language Models Represent Long-Range Metal Coordination"
+  authors:
+    - family-names: Liu
+      given-names: Bingkun
+    - family-names: Wang
+      given-names: Runming
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)"
+  year: 2027

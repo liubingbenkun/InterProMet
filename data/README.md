@@ -1,39 +1,27 @@
-# Running the analyses
+# Released Source Data
 
-## Released inputs
+This directory contains the compact source-data tables and JSON summaries underlying all main-text figures (Figures 2–4), main-text tables (Tables 1–2), and supplementary tables (Tables S1–S7) in the AAAI 2027 paper **InterProMet: How Protein Language Models Represent Long-Range Metal Coordination**.
 
-The Table 2 example starts from the recorded forward and reverse threshold outcomes for 94 development cases and 27 frozen confirmation cases. Each case belongs to a distinct NR30 cluster within its cohort. The TSV contains three fitted controllers at two feature budgets. The example pairs cases, counts joint success, and resamples NR30 clusters 10,000 times. The comparator named `raw_pca` uses singular vectors of the uncentered training clean–corrupt differences.
+> **Note on reading metal-element tables in pandas**: Pass `keep_default_na=False` when loading TSV/CSV files containing metal ion symbols so that sodium (`NA`) is not parsed as a missing value (`NaN`).
 
-The remaining figure TSVs report the estimates plotted in the manuscript. The [shared-penalty results](ridge_sensitivity.tsv) come from a subsequent development-set sensitivity analysis. C1 uses SAE coordinates and C2 uses raw coordinates within the same output span. The [feature groups](feature_groups.tsv) record the selected SAE feature indices. The [split manifest](splits.tsv) identifies training, development and primary confirmation cases before the bidirectional donor-gap filter.
+## Index of Core Flagship & Reference Data Files
 
-Two details matter when interpreting the preprint. Supplementary Figure S3 reports forward-only coverage on the original cohort. Main Figure 4 requires success in both directions and a donor log-probability gap of at least 0.05. The fixed-dose harmonic progress metric sets negative progress to zero and retains values above one. The development-set 32-feature fits used different training folds for S3 and Figure 4.
-
-## Model inference
-
-Run the modules with `python -m` from the repository root. The model experiments used Python 3.11, PyTorch 2.8.0 with CUDA 12.9, and the packages listed in [the inference environment](../environments/inference.txt). Install PyTorch for your hardware, then the inference requirements. Install the upstream InterPLM library at commit `5f4cbf90a0b3c1c031951ffd0b3b8e11b6f2ed61` with `pip install --no-deps` from its checkout. The statistical environment is specified in [analysis.yml](../environments/analysis.yml).
-
-| Resource | Frozen revision |
-|---|---|
-| [ESM-2-650M](https://huggingface.co/facebook/esm2_t33_650M_UR50D) | `08e4846e537177426273712802403f7ba8261b6c` |
-| [InterPLM 650M SAEs](https://huggingface.co/Elana/InterPLM-esm2-650m) | `5121c4c7f3ad0b5fbe0f3b9a457969192bb9912f`, normalized weights at layers 30 and 33 |
-| [ESM-2-8M](https://huggingface.co/facebook/esm2_t6_8M_UR50D) | `c731040fcd8d73dceaa04b0a8e6329b345b0f5df`, layer 6 for Table 1 |
-| [InterPLM software](https://github.com/ElanaPearl/InterPLM) | `5f4cbf90a0b3c1c031951ffd0b3b8e11b6f2ed61` |
-
-The full inference pipeline uses the July 13, 2026 MetalSiteBench canonical MetalPDB manifest (`metalpdb_sites_qc_full.tsv`, SHA-256 prefix `e57a2d13`) with global NR30 cluster assignments and protein sequences. This project-specific snapshot and the large activation caches are external inputs. To inquire about access to the exact manifest, contact the authors through a repository issue. The paper's site-ranking analysis also requires the cached site and non-site candidate activations. The CPU example and the released figure estimates are self-contained.
-
-With the canonical manifest and weights available locally, the following sequence constructs the matched controls, computes masked donor predictions and traces their recovery. Set `METALPDB` to the manifest path and `ESM650M` to the directory of the pinned Hugging Face snapshot. Output directories should be new.
-
-```bash
-python -m src.interpromet.b0_nonlocal_context \
-  --metalpdb "$METALPDB" --output-dir output/cohort
-python -m models.interplm.b0_esm_mlm_inference \
-  --cases output/cohort/b0_cases.tsv --metalpdb "$METALPDB" \
-  --model-name "$ESM650M" --device cuda:0 --max-cases-per-cluster 1 \
-  --max-batch-size 8 --token-budget 3000 --seed 20260721 --output-dir output/mlm
-python -m models.interplm.b1_raw_hidden_patching \
-  --b0-results output/mlm/mlm_variant_results.tsv --variant-manifest output/mlm/variant_manifest.tsv \
-  --metalpdb "$METALPDB" --model-name "$ESM650M" --corruption-condition site_joint \
-  --max-cases 128 --seed 20260721 --output-dir output/layer_patching
-```
-
-For the layer-33 controller comparison, generate the training checkpoint with `models.interplm.b2_sae_feature_complexity` using the same MLM inputs, `--layer 33 --pursuit-rank 1 --corruption-condition site_joint --max-cases 200 --train-cases 100 --seed 20260721`. Pass that output directory as `--b3a-run` to `models.interplm.b3m_matched_controller_patching`, together with `--group-file data/feature_groups.tsv`, the canonical manifest, and either the development variant manifest or `--cohort confirmation --confirmation-cases data/frozen_cases.tsv`. Use `--help` on each module for the full argument list. The 8M raw-space experiment uses `models.interplm.b2_raw_subspace` on its own model-specific MLM results with layer 6 and seed 20260729.
+| File | Main Paper | Supplementary | Description |
+|---|---|---|---|
+| `table2_complete_dev94_conf210.tsv` | Table 2, Fig. 4c, Sec. 5 | Sec. S6 | Unified energy-selected Layer-33 bidirectional control (`r=8, k=32`) for InterPLM ReLU and InterProt TopK SAEs on Dev (`n=94`) and BioLiP2 Confirmation (`n=210` / 169 components) in both `log p` and desaturated log-odds. |
+| `table2_paired_bootstrap_cis.tsv` | Sec. 5 | Table S6 | Paired 10,000-bootstrap 95% confidence intervals for key Layer-33 controller contrasts on Dev (`n=94`) and BioLiP2 Confirmation (`n=210`). |
+| `biolip2_conf_family_components.json` | Table 1–2, Sec. 2/5 | Sec. S1 | Connected-component InterPro/Pfam metadata for the 210 family-disjoint BioLiP2 cases (`169` components, `268` unique family IDs, `115` strictly `>= 24 aa`). |
+| `cumulative_topk_heads_te28_ci.tsv` | Fig. 3b, Sec. 4 | Table S2 | Held-out (`n=28`) cumulative top-`k` head patching curves (`k=1..80`) with 10,000-bootstrap 95% CIs in desaturated log-odds and `log p`. |
+| `kv_patching_summary.tsv` | Sec. 4 | Table S3 | Partner `K_only`, `V_only`, and `K+V` patching across Layers 30–33 (`n=128`) in both denoising and noising. |
+| `l30_sae_same_protocol_summary.tsv` | Fig. 4d, Sec. 5 | Table S7 | Same-protocol Layer-30 partner patching for Full Raw, Full ReLU SAE, Residual `epsilon`, and Natural SAE (`k=32`) (`n=100`). |
+| `single_seq_steering_summary.tsv` | Fig. 4d, Sec. 5 | Table S7 | Same-protocol Layer-30 zero-reference (`DonorCond 4D`, `Ridge-8`, `DiffMean 1D`) and paired (`SVD-8`) steering metrics and collateral background KL (`n=100`). |
+| `cross_task_l33_causal_transfer.tsv` | Fig. 2c, Sec. 3 | Sec. S2 | Cross-task 1D Layer-33 log-odds transfer matrix across Metal (All/Cys/HDE), strictly long-range Disulfide, and Salt-Bridge cohorts. |
+| `esmfold_3d_behavior_cases.tsv` | Sec. 3 | Table S1 | ESMFold v1 3D pocket C-alpha RMSD and distance errors under clean, joint partner-mutated, and matched-control sequences (`n=20`). |
+| `esmfold_3d_causal_patching_summary.tsv` | Sec. 3 | Table S1 | ESMFold `esm_s` causal patching summary across the 10 most structurally responsive cases. |
+| `probing_masked_vs_unmasked_l0_l33.tsv` | Fig. 3a, Sec. 4 | Sec. S1 | Layer-by-layer within-protein matched linear probe accuracy on masked vs. unmasked target tokens (`L0–L33`, `n=128`). |
+| `sae_desaturated_summary.tsv` | Fig. 4a, Sec. 5 | Sec. S5 | Desaturated log-odds vs. `log p` SAE accounting including the `0.5x` linear-split control at Layer 30 and Layer 33. |
+| `topk_sae_accounting_summary.tsv` | Fig. 4a, Sec. 5 | Sec. S5 | InterProt TopK SAE desaturated bidirectional accounting across Layers 28, 32, and 33. |
+| `topk_sae_l33_budget_curve.tsv` | Fig. 4b, Sec. 5 | Sec. S5 | Layer-33 budget curves (`k=1..64`) comparing InterProt TopK natural/span, InterPLM ReLU, Raw SVD, and Unsupervised PCA. |
+| `distance_stratification_650m.tsv`, `synergy_summary_650m.tsv`, `synergy_case_effects_650m.tsv`, `additive_logits_null_summary.json` | Fig. 2a–b, Sec. 3 | Sec. S1 | NR30 behavioral distance stratification (`n=1,876 / 932 / 591`), super-additivity (`2.03x` `log p`, `1.18x` log-odds), and additive-logits null calibration. |
+| `layer_localization_650m.tsv`, `attn_mlp_writein_l28_l33.tsv`, `layer_localization_8m.tsv` | Fig. 3a, Sec. 4 | Sec. S3 | All-layer bidirectional patching and Layers 28–33 Attention vs. MLP write-in decomposition. |
+| `l33_postln_probing_stable.tsv`, `l33_postln_probing_loro.tsv`, `l33_lm_head_readout_geometry.tsv`, `l33_nonbinding_isolation.tsv` | Sec. 4 | Table S5 | Post-LN Layer-33 1D/8D recovery (`n=100`), 4-fold LORO (`n=225`), LM-head readout-subspace ablation, and norm-matched `DiffMean` vs. AA-identity isolation. |

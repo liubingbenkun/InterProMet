@@ -1,0 +1,98 @@
+{
+  "all_932": {
+    "n": 932,
+    "lp_obs_joint": 0.1805,
+    "lp_sum_single": 0.0904,
+    "lp_add_null": 0.224,
+    "lp_ratio_obs_vs_sum": 1.996,
+    "lp_ratio_add_null_vs_sum": 2.478,
+    "lp_ratio_obs_vs_add_null": 0.806,
+    "lp_excess_over_add_null": -0.0435,
+    "lp_excess_ci95": [
+      -0.0793,
+      -0.0114
+    ],
+    "lp_frac_obs_gt_add_null": 0.6974,
+    "margin_obs_joint": 2.395,
+    "margin_sum_single": 2.0322,
+    "margin_ratio": 1.179,
+    "margin_excess": 0.3628,
+    "margin_excess_ci95": [
+      0.2932,
+      0.4345
+    ],
+    "margin_frac_superadditive": 0.7135
+  },
+  "strong_225": {
+    "n": 225,
+    "lp_obs_joint": 0.7672,
+    "lp_sum_single": 0.4171,
+    "lp_add_null": 0.9432,
+    "lp_ratio_obs_vs_sum": 1.839,
+    "lp_ratio_add_null_vs_sum": 2.261,
+    "lp_ratio_obs_vs_add_null": 0.813,
+    "lp_excess_over_add_null": -0.176,
+    "lp_excess_ci95": [
+      -0.318,
+      -0.0436
+    ],
+    "lp_frac_obs_gt_add_null": 0.5244,
+    "margin_obs_joint": 4.5097,
+    "margin_sum_single": 4.0391,
+    "margin_ratio": 1.117,
+    "margin_excess": 0.4706,
+    "margin_excess_ci95": [
+      0.2277,
+      0.7143
+    ],
+    "margin_frac_superadditive": 0.5556
+  },
+  "pure_long_591": {
+    "n": 591,
+    "lp_obs_joint": 0.1563,
+    "lp_sum_single": 0.0862,
+    "lp_add_null": 0.2053,
+    "lp_ratio_obs_vs_sum": 1.815,
+    "lp_ratio_add_null_vs_sum": 2.383,
+    "lp_ratio_obs_vs_add_null": 0.761,
+    "lp_excess_over_add_null": -0.049,
+    "lp_excess_ci95": [
+      -0.0887,
+      -0.0134
+    ],
+    "lp_frac_obs_gt_add_null": 0.6887,
+    "margin_obs_joint": 2.2819,
+    "margin_sum_single": 1.9832,
+    "margin_ratio": 1.151,
+    "margin_excess": 0.2987,
+    "margin_excess_ci95": [
+      0.2243,
+      0.3759
+    ],
+    "margin_frac_superadditive": 0.7022
+  },
+  "ge3_partners_180": {
+    "n": 180,
+    "lp_obs_joint": 0.2707,
+    "lp_sum_single": 0.1077,
+    "lp_add_null": 0.3413,
+    "lp_ratio_obs_vs_sum": 2.514,
+    "lp_ratio_add_null_vs_sum": 3.17,
+    "lp_ratio_obs_vs_add_null": 0.793,
+    "lp_excess_over_add_null": -0.0706,
+    "lp_excess_ci95": [
+      -0.1872,
+      0.0324
+    ],
+    "lp_frac_obs_gt_add_null": 0.7111,
+    "margin_obs_joint": 3.1576,
+    "margin_sum_single": 2.5119,
+    "margin_ratio": 1.257,
+    "margin_excess": 0.6457,
+    "margin_excess_ci95": [
+      0.4275,
+      0.867
+    ],
+    "margin_frac_superadditive": 0.7167
+  }
+}
